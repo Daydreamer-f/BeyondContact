@@ -1,0 +1,778 @@
+{
+ "version": 1,
+ "fps": 30,
+ "generated_by": "export/build.sh (export_raw.py + pack.py)",
+ "palette": {
+  "sit": {
+   "label": "seat",
+   "rgb": [
+    0.8666666666666667,
+    0.6941176470588235,
+    0.3568627450980392
+   ]
+  },
+  "back": {
+   "label": "backrest",
+   "rgb": [
+    0.5725490196078431,
+    0.4745098039215686,
+    0.7254901960784313
+   ]
+  },
+  "rest": {
+   "label": "armrest",
+   "rgb": [
+    0.19215686274509805,
+    0.6,
+    0.615686274509804
+   ]
+  }
+ },
+ "robots": {
+  "g1": {
+   "label": "Unitree G1",
+   "glb": "data/robot_g1.glb",
+   "bodies": [
+    "pelvis",
+    "left_hip_pitch_link",
+    "left_hip_roll_link",
+    "left_hip_yaw_link",
+    "left_knee_link",
+    "left_ankle_pitch_link",
+    "left_ankle_roll_link",
+    "right_hip_pitch_link",
+    "right_hip_roll_link",
+    "right_hip_yaw_link",
+    "right_knee_link",
+    "right_ankle_pitch_link",
+    "right_ankle_roll_link",
+    "waist_yaw_link",
+    "waist_roll_link",
+    "torso_link",
+    "left_shoulder_pitch_link",
+    "left_shoulder_roll_link",
+    "left_shoulder_yaw_link",
+    "left_elbow_link",
+    "left_wrist_roll_link",
+    "left_wrist_pitch_link",
+    "left_wrist_yaw_link",
+    "right_shoulder_pitch_link",
+    "right_shoulder_roll_link",
+    "right_shoulder_yaw_link",
+    "right_elbow_link",
+    "right_wrist_roll_link",
+    "right_wrist_pitch_link",
+    "right_wrist_yaw_link"
+   ],
+   "materials": {
+    "silver": [
+     0.699999988079071,
+     0.699999988079071,
+     0.699999988079071,
+     1.0
+    ],
+    "black": [
+     0.20000000298023224,
+     0.20000000298023224,
+     0.20000000298023224,
+     1.0
+    ]
+   }
+  }
+ },
+ "person": {
+  "id": "demo",
+  "label": "Human demonstration",
+  "chair_glb": "data/chair_demo.glb",
+  "camera": {
+   "teaser_camera": {
+    "azimuth_deg": 147.76,
+    "elevation_deg": -15.0,
+    "distance_m": 2.3,
+    "lookat": [
+     0.0311,
+     -0.0504,
+     0.2219
+    ],
+    "pelvis": [
+     -0.013,
+     -0.0001,
+     0.4611
+    ],
+    "heading_xy": [
+     0.9988,
+     0.0482
+    ],
+    "pelvis_px": [
+     610,
+     370
+    ]
+   },
+   "eye": [
+    1.885174,
+    -1.219781,
+    0.927611
+   ],
+   "lookat": [
+    0.006073,
+    -0.034615,
+    0.332327
+   ],
+   "up": [
+    0,
+    0,
+    1
+   ],
+   "fovy_deg": 61.62940852035911,
+   "canvas": [
+    1400,
+    1440
+   ],
+   "azimuth_deg": 147.76,
+   "elevation_deg": -15.0,
+   "distance_m": 2.3,
+   "shadow_light_dir": [
+    0.196842,
+    -0.373978,
+    0.906308
+   ]
+  },
+  "file": "data/person.bin",
+  "arrays": {
+   "faces": {
+    "codec": "u16",
+    "offset": 0,
+    "count": 41328
+   },
+   "verts": {
+    "codec": "d16p",
+    "offset": 82656,
+    "T": 117,
+    "N": 20670,
+    "step": 5e-05,
+    "origin": [
+     0.093,
+     -0.015,
+     0.696
+    ]
+   },
+   "chair": {
+    "codec": "d16p",
+    "offset": 4919436,
+    "T": 117,
+    "N": 7,
+    "step": 1e-05,
+    "origin": [
+     0.0,
+     0.0,
+     -0.0081,
+     0.9998,
+     0.0113,
+     0.0133,
+     -0.0002
+    ]
+   }
+  },
+  "raw_bytes": 4921074,
+  "frames": 117,
+  "nverts": 6890,
+  "nfaces": 13776,
+  "floor_z": -0.010383091152455145,
+  "colour": [
+   0.74,
+   0.8,
+   0.88
+  ],
+  "source": "/data3/yusuf/semret/demo_sources_clean/a1d20lm_t117_chairfix"
+ },
+ "objects": [
+  {
+   "id": "A1",
+   "label": "Armchair",
+   "glb": "data/obj_A1.glb",
+   "pose": [
+    -0.012116656046788354,
+    -0.01858941773662009,
+    0.0,
+    0.7309323876287476,
+    0.0,
+    0.0,
+    -0.6824498843983625
+   ],
+   "window": [
+    46,
+    116
+   ],
+   "camera": {
+    "teaser_camera": {
+     "azimuth_deg": 154.33,
+     "elevation_deg": -15.0,
+     "distance_m": 2.3,
+     "lookat": [
+      -0.0731,
+      0.0084,
+      0.3509
+     ],
+     "pelvis": [
+      -0.1227,
+      0.0533,
+      0.5901
+     ],
+     "heading_xy": [
+      0.9868,
+      0.1621
+     ],
+     "pelvis_px": [
+      610,
+      370
+     ]
+    },
+    "eye": [
+     1.929263,
+     -0.953981,
+     0.946184
+    ],
+    "lookat": [
+     -0.0731,
+     0.0084,
+     0.3509
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ],
+    "fovy_deg": 57.33631612429134,
+    "canvas": [
+     1400,
+     1320
+    ],
+    "azimuth_deg": 154.33,
+    "elevation_deg": -15.0,
+    "distance_m": 2.3,
+    "shadow_light_dir": [
+     0.238339,
+     -0.348999,
+     0.906308
+    ]
+   },
+   "note": null,
+   "backonly": false,
+   "motions": [
+    {
+     "id": "ours",
+     "label": "Ours",
+     "robot": "g1",
+     "file": "data/mot_A1_ours.bin",
+     "arrays": {
+      "pos": {
+       "codec": "d16p",
+       "offset": 0,
+       "T": 71,
+       "N": 90,
+       "step": 5e-05,
+       "origin": [
+        0.084,
+        0.061,
+        0.559
+       ]
+      },
+      "quat": {
+       "codec": "d16p",
+       "offset": 12780,
+       "T": 71,
+       "N": 120,
+       "step": 3.051850947599719e-05,
+       "origin": [
+        0.0
+       ]
+      }
+     },
+     "raw_bytes": 29820,
+     "frames": [
+      46,
+      116
+     ],
+     "bodies": 30
+    },
+    {
+     "id": "omni",
+     "label": "OmniRetarget",
+     "robot": "g1",
+     "file": "data/mot_A1_omni.bin",
+     "arrays": {
+      "pos": {
+       "codec": "d16p",
+       "offset": 0,
+       "T": 71,
+       "N": 90,
+       "step": 5e-05,
+       "origin": [
+        0.057,
+        -0.103,
+        0.589
+       ]
+      },
+      "quat": {
+       "codec": "d16p",
+       "offset": 12780,
+       "T": 71,
+       "N": 120,
+       "step": 3.051850947599719e-05,
+       "origin": [
+        0.0
+       ]
+      }
+     },
+     "raw_bytes": 29820,
+     "frames": [
+      46,
+      116
+     ],
+     "bodies": 30
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "label": "Chair without armrests",
+   "glb": "data/obj_A2.glb",
+   "pose": [
+    -0.015131801853401121,
+    -0.02787970482905805,
+    0.0,
+    0.7299793185600145,
+    0.0,
+    0.0,
+    -0.6834692344755957
+   ],
+   "window": [
+    46,
+    116
+   ],
+   "camera": {
+    "teaser_camera": {
+     "azimuth_deg": 155.95,
+     "elevation_deg": -15.0,
+     "distance_m": 2.3,
+     "lookat": [
+      -0.0504,
+      -0.0306,
+      0.3358
+     ],
+     "pelvis": [
+      -0.1011,
+      0.013,
+      0.575
+     ],
+     "heading_xy": [
+      0.9818,
+      0.1899
+     ],
+     "pelvis_px": [
+      610,
+      370
+     ]
+    },
+    "eye": [
+     1.97837,
+     -0.935989,
+     0.931084
+    ],
+    "lookat": [
+     -0.0504,
+     -0.0306,
+     0.3358
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ],
+    "fovy_deg": 57.33631612429134,
+    "canvas": [
+     1400,
+     1320
+    ],
+    "azimuth_deg": 155.95,
+    "elevation_deg": -15.0,
+    "distance_m": 2.3,
+    "shadow_light_dir": [
+     0.24811,
+     -0.342122,
+     0.906308
+    ]
+   },
+   "note": null,
+   "backonly": false,
+   "motions": [
+    {
+     "id": "ours",
+     "label": "Ours",
+     "robot": "g1",
+     "file": "data/mot_A2_ours.bin",
+     "arrays": {
+      "pos": {
+       "codec": "d16p",
+       "offset": 0,
+       "T": 71,
+       "N": 90,
+       "step": 5e-05,
+       "origin": [
+        0.088,
+        0.037,
+        0.559
+       ]
+      },
+      "quat": {
+       "codec": "d16p",
+       "offset": 12780,
+       "T": 71,
+       "N": 120,
+       "step": 3.051850947599719e-05,
+       "origin": [
+        0.0
+       ]
+      }
+     },
+     "raw_bytes": 29820,
+     "frames": [
+      46,
+      116
+     ],
+     "bodies": 30
+    },
+    {
+     "id": "omni",
+     "label": "OmniRetarget",
+     "robot": "g1",
+     "file": "data/mot_A2_omni.bin",
+     "arrays": {
+      "pos": {
+       "codec": "d16p",
+       "offset": 0,
+       "T": 71,
+       "N": 90,
+       "step": 5e-05,
+       "origin": [
+        0.057,
+        -0.105,
+        0.6
+       ]
+      },
+      "quat": {
+       "codec": "d16p",
+       "offset": 12780,
+       "T": 71,
+       "N": 120,
+       "step": 3.051850947599719e-05,
+       "origin": [
+        0.0
+       ]
+      }
+     },
+     "raw_bytes": 29820,
+     "frames": [
+      46,
+      116
+     ],
+     "bodies": 30
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "label": "Flight case",
+   "glb": "data/obj_B.glb",
+   "pose": [
+    -0.03492525611797174,
+    -0.00454670616532709,
+    0.0,
+    0.9999273759946139,
+    0.0,
+    0.0,
+    0.01205166944975133
+   ],
+   "window": [
+    48,
+    116
+   ],
+   "camera": {
+    "teaser_camera": {
+     "azimuth_deg": 146.97,
+     "elevation_deg": -15.0,
+     "distance_m": 2.3,
+     "lookat": [
+      0.0391,
+      -0.0735,
+      0.29
+     ],
+     "pelvis": [
+      -0.0043,
+      -0.0225,
+      0.5292
+     ],
+     "heading_xy": [
+      0.9994,
+      0.0345
+     ],
+     "pelvis_px": [
+      610,
+      370
+     ]
+    },
+    "eye": [
+     1.901681,
+     -1.284462,
+     0.885284
+    ],
+    "lookat": [
+     0.0391,
+     -0.0735,
+     0.29
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ],
+    "fovy_deg": 57.33631612429134,
+    "canvas": [
+     1400,
+     1320
+    ],
+    "azimuth_deg": 146.97,
+    "elevation_deg": -15.0,
+    "distance_m": 2.3,
+    "shadow_light_dir": [
+     0.191667,
+     -0.376656,
+     0.906308
+    ]
+   },
+   "note": null,
+   "backonly": false,
+   "motions": [
+    {
+     "id": "ours",
+     "label": "Ours",
+     "robot": "g1",
+     "file": "data/mot_B_ours.bin",
+     "arrays": {
+      "pos": {
+       "codec": "d16p",
+       "offset": 0,
+       "T": 69,
+       "N": 90,
+       "step": 5e-05,
+       "origin": [
+        0.142,
+        -0.051,
+        0.56
+       ]
+      },
+      "quat": {
+       "codec": "d16p",
+       "offset": 12420,
+       "T": 69,
+       "N": 120,
+       "step": 3.051850947599719e-05,
+       "origin": [
+        0.0
+       ]
+      }
+     },
+     "raw_bytes": 28980,
+     "frames": [
+      48,
+      116
+     ],
+     "bodies": 30
+    },
+    {
+     "id": "hoi",
+     "label": "HOI-Retarget",
+     "robot": "g1",
+     "file": "data/mot_B_hoi.bin",
+     "arrays": {
+      "pos": {
+       "codec": "d16p",
+       "offset": 0,
+       "T": 69,
+       "N": 90,
+       "step": 5e-05,
+       "origin": [
+        0.102,
+        -0.023,
+        0.551
+       ]
+      },
+      "quat": {
+       "codec": "d16p",
+       "offset": 12420,
+       "T": 69,
+       "N": 120,
+       "step": 3.051850947599719e-05,
+       "origin": [
+        0.0
+       ]
+      }
+     },
+     "raw_bytes": 28980,
+     "frames": [
+      48,
+      116
+     ],
+     "bodies": 30
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "label": "High stool",
+   "glb": "data/obj_C.glb",
+   "pose": [
+    -0.04870673948100233,
+    1.99088274243553,
+    0.0,
+    0.9999792182141815,
+    0.0,
+    0.0,
+    -0.006446948096153649
+   ],
+   "window": [
+    82,
+    351
+   ],
+   "camera": {
+    "teaser_camera": {
+     "azimuth_deg": -114.55,
+     "elevation_deg": -15.0,
+     "distance_m": 2.3,
+     "lookat": [
+      0.0097,
+      1.9754,
+      0.6429
+     ],
+     "pelvis": [
+      -0.0343,
+      1.925,
+      0.8822
+     ],
+     "heading_xy": [
+      -0.1814,
+      0.9834
+     ],
+     "pelvis_px": [
+      610,
+      370
+     ]
+    },
+    "eye": [
+     0.932759,
+     3.996192,
+     1.238184
+    ],
+    "lookat": [
+     0.0097,
+     1.9754,
+     0.6429
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ],
+    "fovy_deg": 57.33631612429134,
+    "canvas": [
+     1400,
+     1320
+    ],
+    "azimuth_deg": -114.55,
+    "elevation_deg": -15.0,
+    "distance_m": 2.3,
+    "shadow_light_dir": [
+     0.344274,
+     0.245115,
+     0.906308
+    ]
+   },
+   "note": "After the demonstration ends, our motion continues with generative completion, including the jump onto the stool.",
+   "backonly": true,
+   "motions": [
+    {
+     "id": "ours",
+     "label": "Ours",
+     "robot": "g1",
+     "file": "data/mot_C_ours.bin",
+     "arrays": {
+      "pos": {
+       "codec": "d16p",
+       "offset": 0,
+       "T": 270,
+       "N": 90,
+       "step": 5e-05,
+       "origin": [
+        -0.044,
+        2.283,
+        0.651
+       ]
+      },
+      "quat": {
+       "codec": "d16p",
+       "offset": 48600,
+       "T": 270,
+       "N": 120,
+       "step": 3.051850947599719e-05,
+       "origin": [
+        0.0
+       ]
+      }
+     },
+     "raw_bytes": 113400,
+     "frames": [
+      82,
+      351
+     ],
+     "bodies": 30
+    },
+    {
+     "id": "gmr",
+     "label": "GMR",
+     "robot": "g1",
+     "file": "data/mot_C_gmr.bin",
+     "arrays": {
+      "pos": {
+       "codec": "d16p",
+       "offset": 0,
+       "T": 270,
+       "N": 90,
+       "step": 5e-05,
+       "origin": [
+        -0.064,
+        2.223,
+        0.572
+       ]
+      },
+      "quat": {
+       "codec": "d16p",
+       "offset": 48600,
+       "T": 270,
+       "N": 120,
+       "step": 3.051850947599719e-05,
+       "origin": [
+        0.0
+       ]
+      }
+     },
+     "raw_bytes": 113400,
+     "frames": [
+      82,
+      351
+     ],
+     "bodies": 30
+    }
+   ]
+  }
+ ]
+}

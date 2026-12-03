@@ -1,0 +1,68 @@
+/* BeyondContact motion viewer. Light page (white render background, as the paper figures). */
+:root {
+  --bcv-bg: #ffffff;
+  --bcv-ink: #1d1f23;
+  --bcv-muted: #5f6570;
+  --bcv-line: #e3e5e9;
+  --bcv-chip: #f3f4f6;
+  --bcv-chip-on: #1d1f23;
+  --bcv-chip-on-ink: #ffffff;
+  --bcv-accent: #1d1f23;
+  --bcv-seat: #ddb15b;
+  --bcv-back: #9279b9;
+  --bcv-arm: #31999d;
+  --bcv-neutral: #d6d1c7;
+}
+html, body { margin: 0; background: var(--bcv-bg); }
+body { color: var(--bcv-ink); font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+.bcv { box-sizing: border-box; max-width: 1400px; margin: 0 auto; padding: 12px 16px 16px; background: var(--bcv-bg); color: var(--bcv-ink); }
+.bcv *, .bcv *::before, .bcv *::after { box-sizing: border-box; }
+.bcv [hidden] { display: none !important; }
+
+.bcv-bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.bcv-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.bcv-group-label { color: var(--bcv-muted); font-size: 12px; margin-right: 2px; }
+.bcv-chip { appearance: none; border: 1px solid var(--bcv-line); background: var(--bcv-chip); color: var(--bcv-ink); border-radius: 999px;
+  padding: 5px 12px; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.bcv-chip:hover { border-color: #c9ccd2; }
+.bcv-chip[aria-pressed="true"] { background: var(--bcv-chip-on); color: var(--bcv-chip-on-ink); border-color: var(--bcv-chip-on); }
+.bcv-chip:focus-visible, .bcv-btn:focus-visible, .bcv-range:focus-visible, .bcv-select:focus-visible { outline: 2px solid #4b7bec; outline-offset: 2px; }
+
+.bcv-stage { position: relative; display: grid; gap: 8px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bcv-stage.bcv-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bcv-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.bcv-panel { position: relative; aspect-ratio: 1400 / 1320; border: 1px solid var(--bcv-line); border-radius: 8px; overflow: hidden; touch-action: none; cursor: grab; }
+.bcv-panel:active { cursor: grabbing; }
+.bcv-panel[hidden] { display: none; }
+.bcv-label { position: absolute; left: 10px; top: 8px; font-weight: 600; font-size: 14px; pointer-events: none; }
+.bcv-sub { display: block; font-weight: 400; font-size: 12px; color: var(--bcv-muted); }
+.bcv-note { position: absolute; left: 10px; bottom: 8px; right: 10px; font-size: 12px; color: var(--bcv-muted); pointer-events: none; }
+
+.bcv-transport { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.bcv-btn { appearance: none; border: 1px solid var(--bcv-line); background: var(--bcv-chip); color: var(--bcv-ink); border-radius: 8px; height: 32px; min-width: 32px;
+  padding: 0 10px; font: inherit; font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.bcv-btn svg { width: 14px; height: 14px; fill: currentColor; }
+.bcv-range { flex: 1 1 auto; min-width: 80px; accent-color: var(--bcv-accent); }
+.bcv-frame { font-variant-numeric: tabular-nums; color: var(--bcv-muted); font-size: 12px; min-width: 128px; text-align: right; }
+.bcv-select { font: inherit; font-size: 13px; height: 32px; border: 1px solid var(--bcv-line); border-radius: 8px; background: var(--bcv-chip); color: var(--bcv-ink); padding: 0 6px; }
+
+.bcv-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin-top: 10px; color: var(--bcv-muted); font-size: 12px; }
+.bcv-sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; }
+.bcv-objnote { color: var(--bcv-ink); }
+.bcv-hint { margin-left: auto; }
+.bcv-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--bcv-muted); font-size: 13px; pointer-events: none; }
+.bcv-error { padding: 24px; color: #a33; }
+
+@media (max-width: 720px) {
+  .bcv { padding: 8px 16px 12px; }
+  .bcv-stage, .bcv-stage.bcv-two { grid-template-columns: minmax(0, 1fr); }
+  .bcv-panel { aspect-ratio: 4 / 3; }
+  .bcv-frame { min-width: 0; }
+  .bcv-hint { margin-left: 0; }
+}
+
+/* screenshot mode (?shot=PANEL&w=..&h=..): one panel at an exact pixel size, no chrome */
+.bcv.bcv-shot { padding: 0; max-width: none; }
+.bcv-shot .bcv-stage { display: block; }
+.bcv-shot .bcv-panel { border: 0; border-radius: 0; aspect-ratio: auto; }
+.bcv-shot .bcv-label, .bcv-shot .bcv-note { display: none; }

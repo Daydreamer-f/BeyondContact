@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BeyondContact</title>
+<meta name="description" content="Function-aware retargeting of human–object interactions to humanoids and new objects.">
+<style>
+:root{
+  --paper:#ffffff;
+  --ink:#28343d;
+  --ink-2:#4f5a62;
+  --ink-3:#7c868d;
+  --line:#e3e7e9;
+  --ours:#527e75;
+  --ours-halo:#e8f0ee;
+  --base:#966772;
+  --held:#2ea05a;
+  --lost:#cd3c3c;
+  --serif:"Nimbus Roman","Times New Roman",Times,"Liberation Serif",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,"Nimbus Sans",sans-serif;
+  --maxw:1080px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+a{color:inherit}
+/* hero */
+.hero{padding:70px 0 0;text-align:center}
+.kicker{font:600 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ours)}
+h1.title{font:700 clamp(48px,8vw,96px)/1.04 var(--serif);margin:20px 0 10px;letter-spacing:.005em}
+.subtitle{font:400 clamp(19px,2.2vw,25px)/1.45 var(--serif);color:var(--ink-2);max-width:40ch;margin:0 auto;text-wrap:balance}
+.authors{margin-top:26px;font-size:17px;color:var(--ink);display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px}
+.affils{margin-top:8px;font-size:15px;color:var(--ink-2);display:flex;flex-wrap:wrap;justify-content:center;gap:2px 20px}
+.notes{margin-top:6px;font-size:13.5px;color:var(--ink-3);font-style:italic}
+.btn.off{border-color:var(--line);color:var(--ink-3);cursor:default}
+.btn.off:hover{background:var(--paper);color:var(--ink-3)}
+.btn.off small{font-weight:400;font-size:12px}
+.viewer{margin-top:22px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.viewer iframe{display:block;width:100%;aspect-ratio:2.35/1;border:0}
+@media (max-width:760px){.viewer iframe{aspect-ratio:3/4}}
+pre.bib{position:relative;margin-top:18px;background:#f6f8f8;border:1px solid var(--line);border-radius:10px;padding:18px 20px;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
+.copy{position:absolute;top:10px;right:10px;font:600 12px/1 var(--sans);padding:7px 12px;border:1px solid var(--line);border-radius:100px;background:#fff;cursor:pointer;color:var(--ink-2)}
+.btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border:1.3px solid var(--ink);border-radius:100px;
+  font:600 14.5px/1 var(--sans);text-decoration:none;background:var(--paper);transition:.16s}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.green{border-color:var(--ours);color:var(--ours)}
+.btn.green:hover{background:var(--ours);color:#fff}
+.hero-rule{border:none;border-top:1px solid var(--line);margin-top:52px}
+/* sections */
+section{padding:70px 0 78px;border-bottom:1px solid var(--line)}
+.eyebrow{font:600 12.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ours);margin-bottom:12px}
+h2{font:700 clamp(28px,3.6vw,42px)/1.15 var(--serif);text-wrap:balance}
+h3{font:700 22px/1.3 var(--serif);margin:42px 0 4px}
+.lede{color:var(--ink-2);margin-top:14px;font-size:17.5px;max-width:72ch;text-wrap:pretty}
+.abstract{font:400 18.5px/1.7 var(--serif);color:var(--ink);text-align:justify;hyphens:auto;margin-top:16px}
+/* media */
+.media{margin-top:22px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.media video,.media img{display:block;width:100%;height:auto}
+.cap{font-size:14.5px;color:var(--ink-2);margin-top:9px;text-wrap:pretty}
+.cap b{color:var(--ink)}
+.cap .o{color:var(--ours);font-weight:600}
+.cap .x{color:var(--base);font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid2 .media{margin-top:12px}
+.player{max-width:960px;margin:28px auto 0;border-radius:14px;box-shadow:0 22px 54px -26px rgba(40,52,61,.35)}
+.legend{display:inline-flex;gap:16px;align-items:center;font-size:14px;color:var(--ink-2);margin-top:12px}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.toc{margin:16px auto 0;max-width:62ch;font-size:14px;line-height:1.7;color:var(--ink-3);text-wrap:balance}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:24px 20px;text-align:center}
+.stat .big{font:700 58px/1 var(--serif);color:var(--ours)}
+.stat.b .big{color:var(--base)}
+.stat .who{font:600 13px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;margin-top:10px}
+.stat.b .who{color:var(--base)}
+.stat .what{font-size:14px;color:var(--ink-3);margin-top:4px}
+/* method steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.step{padding:20px 22px;border-top:3px solid var(--ours);background:linear-gradient(#f7faf9,#fff);border-radius:0 0 10px 10px}
+.step .n{font:italic 700 18px/1 var(--serif);color:var(--ours)}
+.step h4{font:700 20px/1.3 var(--serif);margin:8px 0 6px}
+.step p{font-size:15px;color:var(--ink-2);text-wrap:pretty}
+footer{padding:36px 0 60px;text-align:center;font-size:13.5px;color:var(--ink-3)}
+@media (max-width:760px){
+  .grid2,.steps,.stats{grid-template-columns:1fr}
+  .wrap{padding:0 16px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1 class="title">BeyondContact</h1>
+    <p class="subtitle">Function-Aware Retargeting of Human–Object Interactions to Humanoids and New Objects</p>
+    <div class="authors"><span>Yusu Fang<sup>1,2‡</sup></span><span>Zhenyu Wei<sup>2,3*</sup></span><span>Jingze Zhang<sup>1,2*</sup></span><span>Jingya Wang<sup>3</sup></span><span>Baoxiong Jia<sup>2†</sup></span><span>Siyuan Huang<sup>2†</sup></span></div>
+    <div class="affils"><span><sup>1</sup>Peking University</span><span><sup>2</sup>State Key Laboratory of General Artificial Intelligence, BIGAI</span><span><sup>3</sup>ShanghaiTech University</span></div>
+    <p class="notes">*Equal contribution &nbsp;·&nbsp; †Equal advising &nbsp;·&nbsp; ‡Work done during an internship at BIGAI</p>
+    <div class="btns">
+      <a class="btn green" href="#video">&#9654;&nbsp; Video</a>
+      <span class="btn off" aria-disabled="true">Paper <small>(coming soon)</small></span>
+      <span class="btn off" aria-disabled="true">Code <small>(coming soon)</small></span>
+      <span class="btn off" aria-disabled="true">Data <small>(coming soon)</small></span>
+      <a class="btn" href="#viewer">3D viewer</a>
+    </div>
+  </div>
+  <hr class="hero-rule">
+</header>
+
+<main>
+
+<section id="video">
+  <div class="wrap">
+    <div class="eyebrow">Overview</div>
+    <h2>Video</h2>
+    <div class="media player"><video controls preload="metadata" playsinline poster="figures/poster.jpg" src="videos/overview.mp4"></video></div>
+  </div>
+</section>
+
+<section id="abstract">
+  <div class="wrap">
+    <div class="eyebrow">Abstract</div>
+    <p class="abstract">Teaching humanoid robots to interact with objects is bottlenecked by data, and motion capture of human–object interaction is the most scalable source of it. Yet each demonstration records one person with one object, whereas a robot has different proportions and meets objects that differ in shape, size and parts. Existing retargeting methods transfer the demonstration's geometry—the person's poses or the locations of contacts—and on a new body or object this geometry no longer accomplishes the interaction. We propose function-aware retargeting, which transfers what each contact is for rather than where it is. It represents an interaction as a <em>contact program</em>, in which a large language model and physical analysis give every contact a function and an importance. The function decides where a contact goes on the new object, and the importance decides which contacts give way; a contact-first whole-body optimization then realizes the contacts, verifies their function, and completes the missing motion. Across seven datasets and diverse object variations, our method holds 97% of the contacts and achieves their function for 90%, whereas recent retargeters hold at most 25%. Human judgments confirm the gap, policies that track our motions in physics simulation complete the task most often, and a real humanoid executes the retargeted motions. Generalizing a single demonstration to new bodies and objects turns existing human data into scalable training data for humanoid interaction.</p>
+    <div class="stats">
+      <div class="stat"><div class="big">97%</div><div class="who">Ours</div><div class="what">of the contacts held</div></div>
+      <div class="stat"><div class="big">90%</div><div class="who">Ours</div><div class="what">of the contacts achieve their function</div></div>
+      <div class="stat b"><div class="big">≤ 25%</div><div class="who">Recent retargeters</div><div class="what">of the contacts held</div></div>
+    </div>
+    <p class="cap">Across seven datasets and diverse object variations.</p>
+  </div>
+</section>
+
+<section id="objects">
+  <div class="wrap">
+    <div class="eyebrow">01 · Function-aware retargeting</div>
+    <h2>One sitting interaction, new objects, a real robot.</h2>
+    <p class="lede">Here, a person sits on a chair, leans against the backrest, and rests the hands on the armrests. Our method retargets the sitting interaction to new objects, and a real Unitree G1 executes the retargeted motions.</p>
+    <div class="media"><img src="figures/teaser.jpg" alt="Teaser figure" loading="lazy"></div>
+    <p class="cap">A human sitting interaction retargeted to nine objects by our method, next to three failures of geometry-preserving retargeters.</p>
+    <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/i_grid.mp4"></video></div>
+    <p class="cap">The four objects, executed on the real robot (shown at 2× speed).</p>
+    <h3>Chair without armrests</h3>
+    <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/i_chair.mp4"></video></div>
+    <p class="cap"><span class="o">Ours</span> | <span class="x">OmniRetarget</span> | real robot, 1×. Without armrests, the hand contacts are released. OmniRetarget leaves both hands hanging in the air and the feet off the floor.</p>
+    <h3>Flight case</h3>
+    <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/i_case.mp4"></video></div>
+    <p class="cap"><span class="o">Ours</span> | <span class="x">HOI-Retarget</span> | real robot, 1×. A flight case has neither a backrest nor armrests, but it still serves as a seat. HOI-Retarget leans back into empty space, and its pelvis sinks into the case.</p>
+    <h3>High stool</h3>
+    <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/i_stool.mp4"></video></div>
+    <p class="cap"><span class="o">Ours</span> | <span class="x">GMR</span> | real robot, 1×. When the seat is too high to reach, generative completion adds a jump onto it. GMR copies the pose and ends up under the seat, with its legs through the stool.</p>
+    <h3 id="viewer">Interactive 3D playback</h3>
+    <p class="lede">Choose an object, then drag to orbit, right-drag to pan, and click once before scrolling to zoom. The human demonstration, our motion and the baseline play in sync.</p>
+    <div class="viewer"><iframe src="viewer/index.html" title="Interactive 3D playback" loading="lazy" allowfullscreen></iframe></div>
+    <p class="cap">Rendered in your browser with WebGL; if it stays blank, enable hardware acceleration in the browser settings.</p>
+  </div>
+</section>
+
+<section id="simulation">
+  <div class="wrap">
+    <div class="eyebrow">02 · Physics simulation</div>
+    <h2>One action, two new objects.</h2>
+    <p class="lede">Policies trained in physics simulation track the retargeted motions. Each row shows the human demonstration, our retargeted motion on a new object, the simulated policy, and the real robot where we filmed it.</p>
+    <h3>Sit</h3>
+    <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/ii_sit.mp4"></video></div>
+    <p class="cap">Jumping onto a high round table, and sitting on a wooden stool.</p>
+    <h3>Push and pull</h3>
+    <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/ii_push.mp4"></video></div>
+    <p class="cap">A flatbed cart and a utility cart, from the same demonstration. The utility-cart row plays at 2× speed.</p>
+    <h3>Step</h3>
+    <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/ii_step.mp4"></video></div>
+    <p class="cap">A small box and a wooden crate. The wooden-crate row plays at 2× speed.</p>
+    <h3>Carry</h3>
+    <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/ii_carry.mp4"></video></div>
+    <p class="cap">A small box and a large box.</p>
+    <h3>Lean</h3>
+    <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/ii_lean.mp4"></video></div>
+    <p class="cap">A cabinet and a 0.65 m desk, from the same demonstration.</p>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap">
+    <div class="eyebrow">03 · Method</div>
+    <h2>Transfer what each contact is for, rather than where it is.</h2>
+    <div class="media"><img src="figures/pipeline.jpg" alt="Method overview" loading="lazy"></div>
+    <div class="steps">
+      <div class="step"><div class="n">(a)</div><h4>Contact program</h4><p>A contact program records which body part touches which part of the object, and when. A large language model and physical analysis give every contact a function and an importance.</p></div>
+      <div class="step"><div class="n">(b)</div><h4>Functional binding</h4><p>Functional binding maps each contact to the part of the new object that serves the same function, adapted to the robot's proportions. When that part is missing, the contact is released.</p></div>
+      <div class="step"><div class="n">(c)</div><h4>In-the-loop optimization</h4><p>A contact-first whole-body optimization realizes the contacts, and their importance decides which ones give way. Function-aware verification checks every contact after each solve; generative completion synthesizes motion that the demonstration lacks.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="comparison">
+  <div class="wrap">
+    <div class="eyebrow">04 · Comparison</div>
+    <h2>Comparison with geometry-preserving retargeters.</h2>
+    <p class="lede">We compare with three geometry-preserving retargeters: GMR, HOI-Retarget and OmniRetarget.</p>
+    <div class="legend"><span><i class="dot" style="background:var(--held)"></i>held</span><span><i class="dot" style="background:var(--lost)"></i>lost</span></div>
+    <h3>Rest <span class="cap">· backrest added to a stool (BEHAVE)</span></h3>
+    <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/iv_p1.mp4"></video></div>
+    <h3>Lie <span class="cap">· bed replaced by a bench (TRUMANS)</span></h3>
+    <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/iv_p2.mp4"></video></div>
+    <h3>Lean <span class="cap">· narrower desk (HODome)</span></h3>
+    <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/iv_p3.mp4"></video></div>
+    <h3>Push <span class="cap">· clothes rack replaced by a utility cart (HUMOTO)</span></h3>
+    <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/iv_p4.mp4"></video></div>
+    <h3>Step <span class="cap">· lower step stool (HUMOTO)</span></h3>
+    <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/iv_p5.mp4"></video></div>
+    <h3>Carry <span class="cap">· utility cart replaced by a suitcase (HUMOTO)</span></h3>
+    <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/iv_p6.mp4"></video></div>
+    <h3>Sit <span class="cap">· lower seat (HUMOTO)</span></h3>
+    <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/iv_p7.mp4"></video></div>
+  </div>
+</section>
+
+<section id="embodiments">
+  <div class="wrap">
+    <div class="eyebrow">05 · Other humanoids</div>
+    <h2>Unitree G1, AgiBot A3 and Unitree H2.</h2>
+    <p class="lede">We also retarget the demonstrations to the AgiBot A3 and the Unitree H2, humanoids of different heights and proportions.</p>
+    <h3>Objects scaled to each robot</h3>
+    <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/v_1.mp4"></video></div>
+    <div class="grid2">
+      <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/v_2.mp4"></video></div>
+      <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/v_3.mp4"></video></div>
+    </div>
+    <h3>The same object size for every robot</h3>
+    <div class="grid2">
+      <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/v_4.mp4"></video></div>
+      <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/v_5.mp4"></video></div>
+    </div>
+    <h3>The same object at several sizes, for each robot</h3>
+    <div class="grid2">
+      <div class="media"><img src="figures/sizes_push.jpg" alt="Push a table at several sizes" loading="lazy"></div>
+      <div class="media"><img src="figures/sizes_sit.jpg" alt="Sit on a stool at several sizes" loading="lazy"></div>
+      <div class="media"><img src="figures/sizes_door.jpg" alt="Open a microwave door at several sizes" loading="lazy"></div>
+      <div class="media"><img src="figures/sizes_lift.jpg" alt="Lift a bin at several sizes" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section id="bibtex">
+  <div class="wrap">
+    <div class="eyebrow">Citation</div>
+    <h2>BibTeX</h2>
+<pre class="bib"><button class="copy" type="button">Copy</button><code>@misc{fang2026beyondcontact,
+  title  = {BeyondContact: Function-Aware Retargeting of Human--Object Interactions to Humanoids and New Objects},
+  author = {Fang, Yusu and Wei, Zhenyu and Zhang, Jingze and Wang, Jingya and Jia, Baoxiong and Huang, Siyuan},
+  year   = {2026}
+}</code></pre>
+  </div>
+</section>
+
+</main>
+
+<footer>Page layout adapted from the <a href="https://nerfies.github.io/">Nerfies</a> project page.</footer>
+
+<script>
+// play the looping clips only while they are on screen
+(function(){
+  var vids = document.querySelectorAll('video.auto');
+  if (!('IntersectionObserver' in window)) { vids.forEach(function(v){ v.preload = 'auto'; v.play && v.play().catch(function(){}); }); return; }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      var v = e.target;
+      if (e.isIntersecting) { if (v.preload !== 'auto') v.preload = 'auto'; var p = v.play(); if (p) p.catch(function(){}); }
+      else { v.pause(); }
+    });
+  }, {threshold: 0.25});
+  vids.forEach(function(v){ io.observe(v); });
+})();
+document.querySelectorAll('pre.bib .copy').forEach(function(b){
+  b.addEventListener('click', function(){
+    var t = b.parentNode.querySelector('code').textContent;
+    var done = function(){ b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Copy'; }, 1500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function(){});
+  });
+});
+</script>
+</body>
+</html>
