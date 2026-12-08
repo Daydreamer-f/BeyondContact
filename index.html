@@ -32,6 +32,8 @@ a{color:inherit}
 h1.title{font:700 clamp(48px,8vw,96px)/1.04 var(--serif);margin:20px 0 10px;letter-spacing:.005em}
 .subtitle{font:400 clamp(19px,2.2vw,25px)/1.45 var(--serif);color:var(--ink-2);max-width:40ch;margin:0 auto;text-wrap:balance}
 .authors{margin-top:26px;font-size:17px;color:var(--ink);display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px}
+.authors a{text-decoration:none;border-bottom:1px solid transparent}
+.authors a:hover{border-bottom-color:var(--ink-3)}
 .affils{margin-top:8px;font-size:15px;color:var(--ink-2);display:flex;flex-wrap:wrap;justify-content:center;gap:2px 20px}
 .notes{margin-top:6px;font-size:13.5px;color:var(--ink-3);font-style:italic}
 .btn.off{border-color:var(--line);color:var(--ink-3);cursor:default}
@@ -83,6 +85,13 @@ h3{font:700 22px/1.3 var(--serif);margin:42px 0 4px}
 .step .n{font:italic 700 18px/1 var(--serif);color:var(--ours)}
 .step h4{font:700 20px/1.3 var(--serif);margin:8px 0 6px}
 .step p{font-size:15px;color:var(--ink-2);text-wrap:pretty}
+/* tabs: one demo at a time */
+.tabbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.tabbar button{font:600 14.5px/1 var(--sans);letter-spacing:.02em;padding:11px 20px;border:1.3px solid var(--line);border-radius:100px;background:#fff;color:var(--ink-2);cursor:pointer;transition:.15s}
+.tabbar button:hover{border-color:var(--ink-3);color:var(--ink)}
+.tabbar button.on{border-color:var(--ours);background:var(--ours-halo);color:var(--ours)}
+.tab{display:none}.tab.on{display:block}
+.tab>.cap:first-child{margin-top:16px}
 footer{padding:36px 0 60px;text-align:center;font-size:13.5px;color:var(--ink-3)}
 @media (max-width:760px){
   .grid2,.steps,.stats{grid-template-columns:1fr}
@@ -96,13 +105,14 @@ footer{padding:36px 0 60px;text-align:center;font-size:13.5px;color:var(--ink-3)
   <div class="wrap">
     <h1 class="title">BeyondContact</h1>
     <p class="subtitle">Function-Aware Retargeting of Human–Object Interactions to Humanoids and New Objects</p>
-    <div class="authors"><span>Yusu Fang<sup>1,2‡</sup></span><span>Zhenyu Wei<sup>2,3*</sup></span><span>Jingze Zhang<sup>1,2*</sup></span><span>Jingya Wang<sup>3</sup></span><span>Baoxiong Jia<sup>2†</sup></span><span>Siyuan Huang<sup>2†</sup></span></div>
+    <div class="authors"><span><a href="https://daydreamer-f.github.io/" target="_blank" rel="noopener">Yusu Fang</a><sup>1,2‡</sup></span><span>Zhenyu Wei<sup>2,3*</sup></span><span>Jingze Zhang<sup>1,2*</sup></span><span><a href="https://faculty.sist.shanghaitech.edu.cn/faculty/wangjingya" target="_blank" rel="noopener">Jingya Wang</a><sup>3</sup></span><span><a href="https://buzz-beater.github.io/" target="_blank" rel="noopener">Baoxiong Jia</a><sup>2†</sup></span><span><a href="https://siyuanhuang.com/" target="_blank" rel="noopener">Siyuan Huang</a><sup>2†</sup></span></div>
     <div class="affils"><span><sup>1</sup>Peking University</span><span><sup>2</sup>State Key Laboratory of General Artificial Intelligence, BIGAI</span><span><sup>3</sup>ShanghaiTech University</span></div>
     <p class="notes">*Equal contribution &nbsp;·&nbsp; †Equal advising &nbsp;·&nbsp; ‡Work done during an internship at BIGAI</p>
     <div class="btns">
       <a class="btn green" href="#video">&#9654;&nbsp; Video</a>
-      <span class="btn off" aria-disabled="true">Paper <small>(coming soon)</small></span>
-      <span class="btn off" aria-disabled="true">Code <small>(coming soon)</small></span>
+      <a class="btn" href="https://arxiv.org/abs/2612.08389" target="_blank" rel="noopener">arXiv</a>
+      <a class="btn" href="https://arxiv.org/pdf/2612.08389" target="_blank" rel="noopener">Paper (PDF)</a>
+      <a class="btn" href="https://github.com/Daydreamer-f/BeyondContact" target="_blank" rel="noopener">Code <small>(coming soon)</small></a>
       <span class="btn off" aria-disabled="true">Data <small>(coming soon)</small></span>
       <a class="btn" href="#viewer">3D viewer</a>
     </div>
@@ -142,15 +152,20 @@ footer{padding:36px 0 60px;text-align:center;font-size:13.5px;color:var(--ink-3)
     <p class="cap">A human sitting interaction retargeted to nine objects by our method, next to three failures of geometry-preserving retargeters.</p>
     <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/i_grid.mp4"></video></div>
     <p class="cap">The four objects, executed on the real robot (shown at 2× speed).</p>
-    <h3>Chair without armrests</h3>
-    <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/i_chair.mp4"></video></div>
-    <p class="cap"><span class="o">Ours</span> | <span class="x">OmniRetarget</span> | real robot, 1×. Without armrests, the hand contacts are released. OmniRetarget leaves both hands hanging in the air and the feet off the floor.</p>
-    <h3>Flight case</h3>
-    <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/i_case.mp4"></video></div>
-    <p class="cap"><span class="o">Ours</span> | <span class="x">HOI-Retarget</span> | real robot, 1×. A flight case has neither a backrest nor armrests, but it still serves as a seat. HOI-Retarget leans back into empty space, and its pelvis sinks into the case.</p>
-    <h3>High stool</h3>
-    <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/i_stool.mp4"></video></div>
-    <p class="cap"><span class="o">Ours</span> | <span class="x">GMR</span> | real robot, 1×. When the seat is too high to reach, generative completion adds a jump onto it. GMR copies the pose and ends up under the seat, with its legs through the stool.</p>
+    <div class="tabset">
+    <div class="tab" data-label="Chair without armrests">
+      <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/i_chair.mp4"></video></div>
+      <p class="cap"><span class="o">Ours</span> | <span class="x">OmniRetarget</span> | real robot, 1×. Without armrests, the hand contacts are released. OmniRetarget leaves both hands hanging in the air and the feet off the floor.</p>
+    </div>
+    <div class="tab" data-label="Flight case">
+      <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/i_case.mp4"></video></div>
+      <p class="cap"><span class="o">Ours</span> | <span class="x">HOI-Retarget</span> | real robot, 1×. A flight case has neither a backrest nor armrests, but it still serves as a seat. HOI-Retarget leans back into empty space, and its pelvis sinks into the case.</p>
+    </div>
+    <div class="tab" data-label="High stool">
+      <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/i_stool.mp4"></video></div>
+      <p class="cap"><span class="o">Ours</span> | <span class="x">GMR</span> | real robot, 1×. When the seat is too high to reach, generative completion adds a jump onto it. GMR copies the pose and ends up under the seat, with its legs through the stool.</p>
+    </div>
+    </div>
     <h3 id="viewer">Interactive 3D playback</h3>
     <p class="lede">Choose an object, then drag to orbit, right-drag to pan, and click once before scrolling to zoom. The human demonstration, our motion and the baseline play in sync.</p>
     <div class="viewer"><iframe src="viewer/index.html" title="Interactive 3D playback" loading="lazy" allowfullscreen></iframe></div>
@@ -163,22 +178,29 @@ footer{padding:36px 0 60px;text-align:center;font-size:13.5px;color:var(--ink-3)
     <div class="eyebrow">02 · Physics simulation</div>
     <h2>One action, two new objects.</h2>
     <p class="lede">Policies trained in physics simulation track the retargeted motions. Each row shows the human demonstration, our retargeted motion on a new object, the simulated policy, and the real robot where we filmed it.</p>
-    <h3>Sit</h3>
-    <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/ii_sit.mp4"></video></div>
-    <p class="cap">Jumping onto a high round table, and sitting on a wooden stool.</p>
-    <h3>Push and pull</h3>
-    <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/ii_push.mp4"></video></div>
-    <p class="cap">A flatbed cart and a utility cart, from the same demonstration. The utility-cart row plays at 2× speed.</p>
-    <h3>Step</h3>
-    <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/ii_step.mp4"></video></div>
-    <p class="cap">A small box and a wooden crate. The wooden-crate row plays at 2× speed.</p>
-    <h3>Carry</h3>
-    <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/ii_carry.mp4"></video></div>
-    <p class="cap">A small box and a large box.</p>
-    <h3>Lean</h3>
-    <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/ii_lean.mp4"></video></div>
-    <p class="cap">A cabinet and a 0.65 m desk, from the same demonstration.</p>
-  </div>
+    <div class="tabset">
+    <div class="tab" data-label="Sit">
+      <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/ii_sit.mp4"></video></div>
+      <p class="cap">Jumping onto a high round table, and sitting on a wooden stool.</p>
+    </div>
+    <div class="tab" data-label="Push and pull">
+      <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/ii_push.mp4"></video></div>
+      <p class="cap">A flatbed cart and a utility cart, from the same demonstration. The utility-cart row plays at 2× speed.</p>
+    </div>
+    <div class="tab" data-label="Step">
+      <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/ii_step.mp4"></video></div>
+      <p class="cap">A small box and a wooden crate. The wooden-crate row plays at 2× speed.</p>
+    </div>
+    <div class="tab" data-label="Carry">
+      <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/ii_carry.mp4"></video></div>
+      <p class="cap">A small box and a large box.</p>
+    </div>
+    <div class="tab" data-label="Lean">
+      <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/ii_lean.mp4"></video></div>
+      <p class="cap">A cabinet and a 0.65 m desk, from the same demonstration.</p>
+    </div>
+    </div>
+      </div>
 </section>
 
 <section id="method">
@@ -200,21 +222,37 @@ footer{padding:36px 0 60px;text-align:center;font-size:13.5px;color:var(--ink-3)
     <h2>Comparison with geometry-preserving retargeters.</h2>
     <p class="lede">We compare with three geometry-preserving retargeters: GMR, HOI-Retarget and OmniRetarget.</p>
     <div class="legend"><span><i class="dot" style="background:var(--held)"></i>held</span><span><i class="dot" style="background:var(--lost)"></i>lost</span></div>
-    <h3>Rest <span class="cap">· backrest added to a stool (BEHAVE)</span></h3>
-    <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/iv_p1.mp4"></video></div>
-    <h3>Lie <span class="cap">· bed replaced by a bench (TRUMANS)</span></h3>
-    <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/iv_p2.mp4"></video></div>
-    <h3>Lean <span class="cap">· narrower desk (HODome)</span></h3>
-    <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/iv_p3.mp4"></video></div>
-    <h3>Push <span class="cap">· clothes rack replaced by a utility cart (HUMOTO)</span></h3>
-    <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/iv_p4.mp4"></video></div>
-    <h3>Step <span class="cap">· lower step stool (HUMOTO)</span></h3>
-    <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/iv_p5.mp4"></video></div>
-    <h3>Carry <span class="cap">· utility cart replaced by a suitcase (HUMOTO)</span></h3>
-    <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/iv_p6.mp4"></video></div>
-    <h3>Sit <span class="cap">· lower seat (HUMOTO)</span></h3>
-    <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/iv_p7.mp4"></video></div>
-  </div>
+    <div class="tabset">
+    <div class="tab" data-label="Rest">
+      <p class="cap">Backrest added to a stool (BEHAVE)</p>
+      <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/iv_p1.mp4"></video></div>
+    </div>
+    <div class="tab" data-label="Lie">
+      <p class="cap">Bed replaced by a bench (TRUMANS)</p>
+      <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/iv_p2.mp4"></video></div>
+    </div>
+    <div class="tab" data-label="Lean">
+      <p class="cap">Narrower desk (HODome)</p>
+      <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/iv_p3.mp4"></video></div>
+    </div>
+    <div class="tab" data-label="Push">
+      <p class="cap">Clothes rack replaced by a utility cart (HUMOTO)</p>
+      <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/iv_p4.mp4"></video></div>
+    </div>
+    <div class="tab" data-label="Step">
+      <p class="cap">Lower step stool (HUMOTO)</p>
+      <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/iv_p5.mp4"></video></div>
+    </div>
+    <div class="tab" data-label="Carry">
+      <p class="cap">Utility cart replaced by a suitcase (HUMOTO)</p>
+      <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/iv_p6.mp4"></video></div>
+    </div>
+    <div class="tab" data-label="Sit">
+      <p class="cap">Lower seat (HUMOTO)</p>
+      <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/iv_p7.mp4"></video></div>
+    </div>
+    </div>
+      </div>
 </section>
 
 <section id="embodiments">
@@ -222,35 +260,41 @@ footer{padding:36px 0 60px;text-align:center;font-size:13.5px;color:var(--ink-3)
     <div class="eyebrow">05 · Other humanoids</div>
     <h2>Unitree G1, AgiBot A3 and Unitree H2.</h2>
     <p class="lede">We also retarget the demonstrations to the AgiBot A3 and the Unitree H2, humanoids of different heights and proportions.</p>
-    <h3>Objects scaled to each robot</h3>
-    <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/v_1.mp4"></video></div>
-    <div class="grid2">
-      <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/v_2.mp4"></video></div>
-      <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/v_3.mp4"></video></div>
+    <div class="tabset">
+    <div class="tab" data-label="Objects scaled to each robot">
+      <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/v_1.mp4"></video></div>
+      <div class="grid2">
+        <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/v_2.mp4"></video></div>
+        <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/v_3.mp4"></video></div>
+      </div>
     </div>
-    <h3>The same object size for every robot</h3>
-    <div class="grid2">
-      <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/v_4.mp4"></video></div>
-      <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/v_5.mp4"></video></div>
+    <div class="tab" data-label="Same object size for every robot">
+      <div class="grid2">
+        <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/v_4.mp4"></video></div>
+        <div class="media"><video class="auto" muted loop playsinline preload="none" src="videos/v_5.mp4"></video></div>
+      </div>
     </div>
-    <h3>The same object at several sizes, for each robot</h3>
-    <div class="grid2">
-      <div class="media"><img src="figures/sizes_push.jpg" alt="Push a table at several sizes" loading="lazy"></div>
-      <div class="media"><img src="figures/sizes_sit.jpg" alt="Sit on a stool at several sizes" loading="lazy"></div>
-      <div class="media"><img src="figures/sizes_door.jpg" alt="Open a microwave door at several sizes" loading="lazy"></div>
-      <div class="media"><img src="figures/sizes_lift.jpg" alt="Lift a bin at several sizes" loading="lazy"></div>
+    <div class="tab" data-label="One object at several sizes">
+      <div class="grid2">
+        <div class="media"><img src="figures/sizes_push.jpg" alt="Push a table at several sizes" loading="lazy"></div>
+        <div class="media"><img src="figures/sizes_sit.jpg" alt="Sit on a stool at several sizes" loading="lazy"></div>
+        <div class="media"><img src="figures/sizes_door.jpg" alt="Open a microwave door at several sizes" loading="lazy"></div>
+        <div class="media"><img src="figures/sizes_lift.jpg" alt="Lift a bin at several sizes" loading="lazy"></div>
+      </div>
     </div>
-  </div>
+    </div>
+      </div>
 </section>
 
 <section id="bibtex">
   <div class="wrap">
     <div class="eyebrow">Citation</div>
     <h2>BibTeX</h2>
-<pre class="bib"><button class="copy" type="button">Copy</button><code>@misc{fang2026beyondcontact,
-  title  = {BeyondContact: Function-Aware Retargeting of Human--Object Interactions to Humanoids and New Objects},
-  author = {Fang, Yusu and Wei, Zhenyu and Zhang, Jingze and Wang, Jingya and Jia, Baoxiong and Huang, Siyuan},
-  year   = {2026}
+<pre class="bib"><button class="copy" type="button">Copy</button><code>@article{fang2026beyondcontact,
+  title   = {BeyondContact: Function-Aware Retargeting of Human--Object Interactions to Humanoids and New Objects},
+  author  = {Fang, Yusu and Wei, Zhenyu and Zhang, Jingze and Wang, Jingya and Jia, Baoxiong and Huang, Siyuan},
+  journal = {arXiv preprint arXiv:2612.08389},
+  year    = {2026}
 }</code></pre>
   </div>
 </section>
@@ -260,6 +304,21 @@ footer{padding:36px 0 60px;text-align:center;font-size:13.5px;color:var(--ink-3)
 <footer>Page layout adapted from the <a href="https://nerfies.github.io/">Nerfies</a> project page.</footer>
 
 <script>
+// tab sets: a pill per demo, one shown at a time (hidden clips leave the viewport and pause)
+document.querySelectorAll('.tabset').forEach(function(ts){
+  var tabs = Array.prototype.slice.call(ts.children).filter(function(c){ return c.classList.contains('tab'); });
+  var bar = document.createElement('div'); bar.className = 'tabbar'; bar.setAttribute('role', 'tablist');
+  tabs.forEach(function(t, k){
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = t.dataset.label; b.setAttribute('role', 'tab');
+    b.addEventListener('click', function(){
+      tabs.forEach(function(u, q){ u.classList.toggle('on', q === k); bar.children[q].classList.toggle('on', q === k);
+        if (q !== k) u.querySelectorAll('video').forEach(function(v){ v.pause(); }); });
+    });
+    bar.appendChild(b);
+  });
+  ts.insertBefore(bar, ts.firstChild);
+  bar.children[0].click();
+});
 // play the looping clips only while they are on screen
 (function(){
   var vids = document.querySelectorAll('video.auto');
